@@ -1,0 +1,65 @@
+[
+  {
+    "id": "chair_rising",
+    "title": "Вставание с кресла",
+    "detector": "pose",
+    "poseProfile": "torso_sit",
+    "hint": "Пациент в кадре сидя; видны таз, колени и верх тела. Руки скрещены на груди.",
+    "minPoseLikelihood": 0.35,
+    "margin": 0.06
+  },
+  {
+    "id": "face_mimic",
+    "title": "Выразительность лица (мимика)",
+    "detector": "face",
+    "hint": "Лицо по центру, без сильного обрезания по краям кадра.",
+    "minFaceRelativeSize": 0.08,
+    "maxFaceRelativeSize": 0.55,
+    "margin": 0.12
+  },
+  {
+    "id": "wrist_movements",
+    "title": "Кистевые движения",
+    "detector": "pose_hands",
+    "handMode": "either_wrist",
+    "hint": "Кисть в зоне съёмки; снимайте по одной руке для лучшего качества.",
+    "minPoseLikelihood": 0.4,
+    "margin": 0.1
+  },
+  {
+    "id": "foot_tapping",
+    "title": "Постукивание стопой",
+    "detector": "pose",
+    "poseProfile": "feet_lower",
+    "hint": "В кадре стопы и голени в нижней части; пациент сидит с опорой на пол.",
+    "minPoseLikelihood": 0.35,
+    "margin": 0.08
+  },
+  {
+    "id": "finger_tapping",
+    "title": "Постукивание пальцами",
+    "detector": "pose_hands",
+    "handMode": "close_wrist",
+    "hint": "Рука крупным планом по центру; указательный и большой палец в фокусе (по возможности).",
+    "minPoseLikelihood": 0.45,
+    "margin": 0.12
+  },
+  {
+    "id": "gait",
+    "title": "Походка / ходьба",
+    "detector": "pose",
+    "poseProfile": "full_body",
+    "hint": "Полная фигура от головы до стоп с небольшими полями по краям.",
+    "minPoseLikelihood": 0.3,
+    "margin": 0.04
+  },
+  {
+    "id": "pronation_supination",
+    "title": "Пронация-супинация кистей",
+    "detector": "pose_hands",
+    "handMode": "single_dominant_wrist",
+    "hint": "Одна тестируемая рука крупно в центре; на бэкенде при двух руках берётся hand_0 — снимайте сначала одну руку.",
+    "minPoseLikelihood": 0.45,
+    "margin": 0.12
+  }
+]

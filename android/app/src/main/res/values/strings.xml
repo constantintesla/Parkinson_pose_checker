@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PoseChecker</string>
+    <string name="app_title">Проверка кадра (Android MVP)</string>
+    <string name="label_probe">Проба</string>
+    <string name="btn_camera_start">Камера</string>
+    <string name="btn_camera_stop">Стоп</string>
+    <string name="btn_flip_camera">Селфи</string>
+    <string name="btn_camera_back">Задняя</string>
+    <string name="btn_record_start">Запись</string>
+    <string name="btn_record_stop">Стоп записи</string>
+    <string name="camera_denied">Нет доступа к камере</string>
+    <string name="models_loading">Загрузка моделей…</string>
+    <string name="models_fail">Не удалось инициализировать ML</string>
+</resources>

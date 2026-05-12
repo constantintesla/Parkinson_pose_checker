@@ -1,0 +1,70 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'de.undercouch.download'
+}
+
+// Класс задачи из плагина de.undercouch.download (без import — надёжно для classpath Gradle).
+def DownloadTask = Class.forName('de.undercouch.gradle.tasks.download.Download')
+
+def mlAssetDir = "${projectDir}/src/main/assets"
+
+tasks.register('downloadPoseLite', DownloadTask) {
+    src 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'
+    dest file("${mlAssetDir}/pose_landmarker_lite.task")
+    overwrite false
+}
+
+tasks.register('downloadFaceShort', DownloadTask) {
+    src 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite'
+    dest file("${mlAssetDir}/face_detection_short_range.tflite")
+    overwrite false
+}
+
+preBuild.dependsOn('downloadPoseLite', 'downloadFaceShort')
+
+android {
+    namespace 'com.parkinson.posechecker'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.parkinson.posechecker"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "0.1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
+
+    def camerax = '1.4.2'
+    implementation "androidx.camera:camera-core:$camerax"
+    implementation "androidx.camera:camera-camera2:$camerax"
+    implementation "androidx.camera:camera-lifecycle:$camerax"
+    implementation "androidx.camera:camera-view:$camerax"
+
+    implementation 'com.google.mediapipe:tasks-vision:0.10.29'
+    implementation 'com.google.code.gson:gson:2.11.0'
+}
